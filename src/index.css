@@ -1,0 +1,130 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Theme tokens as space-separated RGB so Tailwind can apply opacity (bg-surface/60 etc.) */
+:root,
+:root[data-theme='dark'] {
+  --bg: 11 18 32;
+  --surface: 17 26 46;
+  --surface2: 24 36 62;
+  --line: 40 54 86;
+  --fg: 226 232 240;
+  --muted: 148 163 184;
+  --accent: 45 212 191;
+  --accent-fg: 6 30 28;
+  --good: 74 222 128;
+  --bad: 248 113 113;
+  --warn: 251 191 36;
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  --bg: 244 247 251;
+  --surface: 255 255 255;
+  --surface2: 241 245 249;
+  --line: 216 224 236;
+  --fg: 15 23 42;
+  --muted: 100 116 139;
+  --accent: 13 148 136;
+  --accent-fg: 255 255 255;
+  --good: 22 163 74;
+  --bad: 220 38 38;
+  --warn: 180 83 9;
+  color-scheme: light;
+}
+
+:root[data-theme='contrast'] {
+  --bg: 0 0 0;
+  --surface: 8 8 8;
+  --surface2: 26 26 26;
+  --line: 255 255 255;
+  --fg: 255 255 255;
+  --muted: 224 224 224;
+  --accent: 255 221 0;
+  --accent-fg: 0 0 0;
+  --good: 0 255 140;
+  --bad: 255 99 99;
+  --warn: 255 200 0;
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-bg font-sans text-fg antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+
+:root[data-theme='contrast'] .card {
+  border-width: 2px;
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-line bg-surface p-4;
+  }
+  .btn {
+    @apply inline-flex min-h-[40px] items-center justify-center gap-2 rounded-xl border border-line bg-surface2 px-3.5 py-2 text-sm font-medium text-fg transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn:hover:not(:disabled) {
+    @apply border-accent/60;
+  }
+  .btn-primary {
+    @apply border-transparent bg-accent text-accent-fg;
+  }
+  .btn-primary:hover:not(:disabled) {
+    @apply border-transparent brightness-110;
+  }
+  .btn-danger {
+    @apply border-bad/50 text-bad;
+  }
+  .btn-sm {
+    @apply min-h-[32px] rounded-lg px-2.5 py-1 text-xs;
+  }
+  .input {
+    @apply min-h-[40px] w-full rounded-xl border border-line bg-surface2 px-3 py-2 text-sm text-fg placeholder:text-muted focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent;
+  }
+  .label {
+    @apply mb-1 block text-xs font-medium text-muted;
+  }
+  .chip {
+    @apply inline-flex items-center rounded-full border border-line bg-surface2 px-2 py-0.5 text-[11px] text-muted;
+  }
+  .th {
+    @apply px-3 py-2 text-left text-xs font-medium text-muted;
+  }
+  .td {
+    @apply px-3 py-2 text-sm;
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Safe areas for installed iPhone/Android PWAs */
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.safe-top {
+  padding-top: env(safe-area-inset-top);
+}
+
+.recharts-wrapper:focus,
+.recharts-surface:focus {
+  outline: none;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--line));
+  border-radius: 8px;
+}
